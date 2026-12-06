@@ -1,0 +1,1 @@
+CREATE INDEX "leads_tenant_converted" ON "leads" USING btree ("tenant_id","converted_at");

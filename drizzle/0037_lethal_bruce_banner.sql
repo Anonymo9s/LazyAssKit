@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX "recalls_tenant_patient_rebook_unique" ON "recalls" USING btree ("tenant_id","patient_id") WHERE kind = 'rebook' and status = 'pending';

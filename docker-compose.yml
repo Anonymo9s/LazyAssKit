@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16
+    container_name: clinic-db
+    environment:
+      POSTGRES_USER: clinic
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      POSTGRES_DB: clinic_db
+    ports:
+      # فقط loopback — دیتابیس dev نباید روی شبکه باز باشد.
+      # ۵۴۳۳ روی میزبان چون پروژهٔ دیگری روی همین دستگاه ۵۴۳۲ را گرفته؛
+      # `.env` هم به همین اشاره می‌کند. داخل کانتینر همان ۵۴۳۲ می‌ماند.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinic -d clinic_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db_data:

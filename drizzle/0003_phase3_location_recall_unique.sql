@@ -1,0 +1,2 @@
+ALTER TABLE "service_records" ADD COLUMN "location_context" "location_context";--> statement-breakpoint
+CREATE UNIQUE INDEX "recalls_service_record_unique" ON "recalls" USING btree ("service_record_id") WHERE service_record_id is not null;

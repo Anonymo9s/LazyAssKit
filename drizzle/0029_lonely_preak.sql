@@ -1,0 +1,1 @@
+ALTER TABLE "leads" ADD COLUMN "for_reception" boolean DEFAULT false NOT NULL;

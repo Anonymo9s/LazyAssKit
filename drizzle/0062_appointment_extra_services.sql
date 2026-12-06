@@ -1,0 +1,1 @@
+ALTER TABLE "appointments" ADD COLUMN "extra_service_ids" uuid[] DEFAULT '{}'::uuid[] NOT NULL;

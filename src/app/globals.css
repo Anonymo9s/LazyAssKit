@@ -1,0 +1,502 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* حالت Baryon هم تیره است — بدون این، هر `dark:` زیر آن خاموش می‌ماند */
+@custom-variant dark (&:is(.dark *, .baryon *));
+
+/* علت ریشه‌ای ۳، نیمهٔ دوم: `body { line-height: normal }` پایین کافی نبود چون
+   هر ابزار اندازهٔ نام‌دار تیلویند (`text-sm`، `text-xs`، …) ارتفاع خط جفتِ
+   خودش را هم می‌گذارد و همان ۱٫۴۳ ارثی را برمی‌گرداند. طرح روی متریک طبیعی
+   `Vazirmatn` است، پس جفتِ همه `normal` می‌شود.
+   `@theme` معمولی (نه `inline`) لازم است — مقدارها باید در `CSS` حل شوند. */
+@theme {
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-lg--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-2xl--line-height: normal;
+  --text-3xl--line-height: normal;
+  --text-4xl--line-height: normal;
+  --text-5xl--line-height: normal;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* شعاع‌ها مستقیم از `README §4` طرح V2 می‌آیند، نه ضریبی از یک عدد پایه:
+     ۸/۹ چیپ · ۱۰–۱۲ دکمه و ردیف · ۱۴ کارت روز/شیفت · ۱۶ کارت محتوا · ۲۰ مودال */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 22px;
+  --color-status-booked: var(--status-booked);
+  --color-status-booked-fg: var(--status-booked-fg);
+  --color-status-booked-bg: var(--status-booked-bg);
+  --color-status-confirmed: var(--status-confirmed);
+  --color-status-confirmed-fg: var(--status-confirmed-fg);
+  --color-status-done: var(--status-done);
+  --color-status-done-fg: var(--status-done-fg);
+  --color-status-noshow: var(--status-noshow);
+  --color-status-noshow-fg: var(--status-noshow-fg);
+  --color-status-canceled: var(--status-canceled);
+  --color-status-canceled-fg: var(--status-canceled-fg);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-sunken: var(--surface-sunken);
+}
+
+/* توکن‌های طرح «ویشنو» (handoff — design/ui/project/پنل ویشنو.dc.html).
+   هندسه و فاصله در هر دو تم یکسان است؛ فقط رنگ عوض می‌شود. */
+:root {
+  /* بدون این، «حالت تیرهٔ خودکار» مرورگر صفحهٔ روشن را هم تیره می‌کند */
+  color-scheme: light;
+  /* مقادیر عیناً از `README §4` بستهٔ طرح V2. سطح‌های خنثی دیگر ته‌رنگ بنفش
+     ندارند — تنها رنگ برنامه `#9184D9` است و بقیه خاکستری سرد. */
+  --background: #f5f6fa;
+  --foreground: #1b1c22;
+  --card: #ffffff;
+  --card-foreground: #1b1c22;
+  --popover: #ffffff;
+  --popover-foreground: #1b1c22;
+  /* تنها رنگ اصلی برنامه — بنفش ایندیگو */
+  --primary: #9184d9;
+  --primary-foreground: #ffffff;
+  --secondary: #edeff4;
+  --secondary-foreground: #5b6070;
+  --muted: #f7f8fa;
+  --muted-foreground: #9aa0ac;
+  /* در طرح، «تاکید» همان tint ده‌درصدی رنگ اصلی است (آیتم فعال سایدبار) */
+  --accent: color-mix(in srgb, var(--primary) 10%, transparent);
+  --accent-foreground: #6f61c9;
+  --destructive: #d6544a;
+  --border: #eceef3;
+  --input: #e3e5eb;
+  --ring: #9184d9;
+  /* رمپ نمودار طرح: از رنگ اصلی تا خاکستری روشن */
+  --chart-1: #9184d9;
+  --chart-2: #b8afe4;
+  --chart-3: #dcd7f2;
+  --chart-4: #edeff4;
+  --chart-5: #e0a526;
+  /* دو پلهٔ `hover` طرح — کارت با `hover` یک پله پرتر می‌شود، نه سایه‌دار */
+  --surface-hover: #f7f8fa;
+  --surface-sunken: #edeff4;
+  /* رنگ وضعیت نوبت (`README §4 Status`) — خودِ رنگ، رنگ متن، و ته‌رنگ */
+  --status-booked: #e0a526;
+  --status-booked-fg: #9a6e10;
+  --status-booked-bg: #fff8e8;
+  --status-confirmed: #4f7cf7;
+  --status-confirmed-fg: #2c57c4;
+  --status-done: #2fa37a;
+  --status-done-fg: #1e7b5c;
+  --status-noshow: #d6544a;
+  --status-noshow-fg: #b03f36;
+  --status-canceled: #b4b9c4;
+  --status-canceled-fg: #7a7f8c;
+  /* پایهٔ دکمه و ورودی؛ کارت و مودال شعاع خودشان را از مقیاس بالا می‌گیرند */
+  --radius: 0.75rem;
+  /* شفافیت نواحی نقشهٔ درمان (`1e`). طرح این کارت را روی زمینهٔ **تیره** کشیده و
+     پاستل‌هایش آن‌جا با ۰٫۳۴ خوانا بودند؛ روی سفید همان عدد محو می‌شود. پس مقدارِ
+     طرح در تم تیره دست‌نخورده می‌ماند و فقط تم روشن بالا می‌آید تا کنتراست یکی شود. */
+  --zone-fill: 0.5;
+  --zone-fill-active: 0.8;
+  --zone-stroke: 0.9;
+  --zone-stroke-active: 1;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #1b1c22;
+  --sidebar-primary: #9184d9;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: color-mix(in srgb, var(--primary) 10%, transparent);
+  --sidebar-accent-foreground: #6f61c9;
+  --sidebar-border: #eceef3;
+  --sidebar-ring: #9184d9;
+}
+
+.dark {
+  color-scheme: dark;
+  /* `README §4 Dark` — طرح این تم را برای کارت‌های `1e`/`2a`/`4a`/`5a` می‌برد */
+  --background: #12131c;
+  --foreground: #e9e9ed;
+  --card: #161826;
+  --card-foreground: #e9e9ed;
+  --popover: #161826;
+  --popover-foreground: #e9e9ed;
+  /* روی زمینهٔ تیره کمی روشن‌تر تا کنتراست متن حفظ شود */
+  --primary: #9184d9;
+  --primary-foreground: #12131c;
+  --secondary: rgb(255 255 255 / 3.5%);
+  --secondary-foreground: #e9e9ed;
+  --muted: rgb(255 255 255 / 3.5%);
+  --muted-foreground: rgb(233 233 237 / 42%);
+  --accent: color-mix(in srgb, var(--primary) 16%, transparent);
+  --accent-foreground: #b3a9e6;
+  --destructive: #d6544a;
+  --border: rgb(255 255 255 / 8%);
+  --input: rgb(255 255 255 / 12%);
+  --ring: #9184d9;
+  --chart-1: #9184d9;
+  --chart-2: #b8afe4;
+  --chart-3: #dcd7f2;
+  --chart-4: rgb(255 255 255 / 10%);
+  --chart-5: #e0a526;
+  --surface-hover: rgb(255 255 255 / 3.5%);
+  --surface-sunken: rgb(255 255 255 / 6%);
+  --status-booked: #e0a526;
+  --status-booked-fg: #e0a526;
+  --status-booked-bg: rgb(224 165 38 / 14%);
+  --status-confirmed: #4f7cf7;
+  --status-confirmed-fg: #7fa0fa;
+  --status-done: #2fa37a;
+  --status-done-fg: #4fc79c;
+  --status-noshow: #d6544a;
+  --status-noshow-fg: #e4796f;
+  --status-canceled: #b4b9c4;
+  --status-canceled-fg: #9aa0ac;
+  --sidebar: #171923;
+  --sidebar-foreground: #e9e9ed;
+  --sidebar-primary: #a99cf0;
+  --sidebar-primary-foreground: #12131a;
+  --sidebar-accent: color-mix(in srgb, var(--primary) 16%, transparent);
+  --sidebar-accent-foreground: #c4baff;
+  --sidebar-border: rgb(255 255 255 / 8%);
+  --sidebar-ring: #a99cf0;
+  /* عیناً عددهای `vishnu-figure.js` — بوم طرح همین تم تیره را داشت */
+  --zone-fill: 0.34;
+  --zone-fill-active: 0.62;
+  --zone-stroke: 0.6;
+  --zone-stroke-active: 1;
+}
+
+/* حالت `Baryon` (طرح `2b`) — تم سوم، نه یک رنگ اضافه روی تم‌های موجود.
+   هندسه و فاصله‌ها دقیقاً همان‌اند؛ فقط پالت آتشی می‌شود تا کاربر یک نگاه بفهمد
+   در حالت فرمان است. فقط مدیریت و مدیر فروش کلیدش را می‌بینند. */
+.baryon {
+  color-scheme: dark;
+  --background: #0a0a0c;
+  --foreground: #f2efea;
+  --card: #101014;
+  --card-foreground: #f2efea;
+  --popover: #101014;
+  --popover-foreground: #f2efea;
+  --primary: #ff6b2c;
+  --primary-foreground: #0a0a0c;
+  --secondary: #1a1a1f;
+  --secondary-foreground: #f2efea;
+  --muted: #17171c;
+  --muted-foreground: rgb(242 239 234 / 45%);
+  --accent: color-mix(in srgb, var(--primary) 14%, transparent);
+  --accent-foreground: #ff8a45;
+  --destructive: #e86a5e;
+  --border: rgb(255 107 44 / 16%);
+  --input: rgb(255 255 255 / 12%);
+  --ring: #ff6b2c;
+  --chart-1: #ff6b2c;
+  --chart-2: #4fd08a;
+  --chart-3: #e0a526;
+  --chart-4: #7aa7e9;
+  --chart-5: #ffb07a;
+  --sidebar: #101014;
+  --sidebar-foreground: #f2efea;
+  --sidebar-primary: #ff6b2c;
+  --sidebar-primary-foreground: #0a0a0c;
+  --sidebar-accent: color-mix(in srgb, var(--primary) 14%, transparent);
+  --sidebar-accent-foreground: #ff8a45;
+  --sidebar-border: rgb(255 107 44 / 16%);
+  --sidebar-ring: #ff6b2c;
+}
+
+/* رنگ وضعیت و پله‌های سطح در حالت `Baryon` همان تیره است — فقط پالت پایه آتشی
+   می‌شود. بدون این، ته‌رنگ کهربایی روشنِ تم روشن روی زمینهٔ مشکی می‌نشست. */
+.baryon {
+  --surface-hover: rgb(255 255 255 / 4%);
+  --surface-sunken: rgb(255 255 255 / 7%);
+  --status-booked: #e0a526;
+  --status-booked-fg: #e0a526;
+  --status-booked-bg: rgb(224 165 38 / 14%);
+  --status-confirmed: #4f7cf7;
+  --status-confirmed-fg: #7fa0fa;
+  --status-done: #4fd08a;
+  --status-done-fg: #4fd08a;
+  --status-noshow: #e86a5e;
+  --status-noshow-fg: #e86a5e;
+  --status-canceled: #b4b9c4;
+  --status-canceled-fg: #9aa0ac;
+}
+
+/* ── آتش‌گرفتن حالت Baryon ──────────────────────────────────────────────────
+   دو تکه است: «اشتعال» که یک‌بار هنگام روشن‌شدن اجرا می‌شود، و «شعلهٔ ماندگار»
+   که تا وقتی حالت فعال است می‌ماند. هر دو فقط `opacity`/`transform`/`filter`
+   را تکان می‌دهند تا روی `compositor` بمانند و `layout` را دوباره حساب نکنند.
+   `prefers-reduced-motion` همه را خاموش می‌کند. */
+/* عمداً «پردهٔ قرمز تمام‌صفحه» نداریم — مصنوعی بود. فقط یک نوار شعلهٔ باریک از
+   پای صفحه بالا می‌آید و همان‌جا محو می‌شود؛ حس آتش را کارت‌ها می‌سازند. */
+@keyframes baryon-sweep {
+  from {
+    transform: translateY(60%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  to {
+    transform: translateY(-40%);
+    opacity: 0;
+  }
+}
+
+/* هر کارت جداگانه «می‌گیرد»: اول لبه‌اش برق می‌زند، بعد کل کارت گر می‌گیرد و
+   آرام می‌نشیند. تأخیر هر کارت با `nth-child` پله‌ای است تا موج دیده شود. */
+@keyframes baryon-catch {
+  0% {
+    box-shadow: 0 0 0 0 rgb(255 107 44 / 0%);
+    filter: brightness(1);
+  }
+  25% {
+    box-shadow:
+      0 0 0 1px rgb(255 107 44 / 70%),
+      0 0 18px 0 rgb(255 107 44 / 40%);
+    filter: brightness(1.15) saturate(1.15);
+  }
+  55% {
+    box-shadow:
+      0 0 0 1px rgb(255 138 69 / 85%),
+      0 0 46px 6px rgb(255 59 31 / 55%);
+    filter: brightness(1.45) saturate(1.4);
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px rgb(255 107 44 / 22%),
+      0 0 14px 0 rgb(255 107 44 / 12%);
+    filter: brightness(1);
+  }
+}
+
+@keyframes baryon-ember {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  to {
+    transform: translateY(-320px) scale(0.35);
+    opacity: 0;
+  }
+}
+
+/* شعلهٔ ماندگار — نفس‌کشیدن آرام، نه سوسوی عصبی */
+@keyframes baryon-breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scaleY(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scaleY(1.2);
+  }
+}
+
+/* درخشش ماندگار لبهٔ کارت‌ها وقتی حالت فعال است */
+@keyframes baryon-smolder {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgb(255 107 44 / 18%),
+      0 0 12px 0 rgb(255 107 44 / 8%);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgb(255 107 44 / 34%),
+      0 0 22px 1px rgb(255 107 44 / 20%);
+  }
+}
+
+.baryon-ignite-sweep {
+  animation: baryon-sweep 2400ms cubic-bezier(0.33, 0.66, 0.4, 1) forwards;
+}
+
+.baryon-ember {
+  animation: baryon-ember 3200ms ease-out forwards;
+}
+
+/* بعد از اشتعال: کارت‌ها خاموش نمی‌شوند، فقط آرام می‌گیرند */
+.baryon [class*="rounded-2xl"],
+.baryon aside,
+.baryon table {
+  animation: baryon-smolder 5s ease-in-out infinite;
+}
+
+/* موج اشتعال. این بلوک عمداً **بعد از** `smolder` آمده و انتخابگرش دو کلاسه است،
+   وگرنه قاعدهٔ ماندگار رویش می‌افتاد و کارت‌ها اصلاً آتش نمی‌گرفتند. */
+.baryon.baryon-igniting [class*="rounded-2xl"],
+.baryon.baryon-igniting aside,
+.baryon.baryon-igniting table {
+  animation: baryon-catch 1400ms ease-out both;
+}
+
+/* هر کارت با تأخیر خودش می‌گیرد — موج از سایدبار به سمت محتوا می‌رود */
+.baryon.baryon-igniting aside {
+  animation-delay: 0ms;
+}
+.baryon.baryon-igniting main *:nth-child(1) [class*="rounded-2xl"] {
+  animation-delay: 250ms;
+}
+.baryon.baryon-igniting main *:nth-child(2) [class*="rounded-2xl"] {
+  animation-delay: 550ms;
+}
+.baryon.baryon-igniting main *:nth-child(3) [class*="rounded-2xl"] {
+  animation-delay: 850ms;
+}
+.baryon.baryon-igniting main *:nth-child(4) [class*="rounded-2xl"] {
+  animation-delay: 1150ms;
+}
+.baryon.baryon-igniting main *:nth-child(n + 5) [class*="rounded-2xl"] {
+  animation-delay: 1450ms;
+}
+
+/* شعله همیشه در `DOM` است ولی فقط در حالت `Baryon` دیده می‌شود — این‌طور اولین
+   رندر سرور و کلاینت یکی می‌ماند و هیدراسیون نمی‌شکند */
+.baryon-flame {
+  display: none;
+}
+
+.baryon .baryon-flame {
+  display: block;
+  animation: baryon-breathe 3.6s ease-in-out infinite;
+}
+
+/* حین اشتعال، شعلهٔ ماندگار کنار می‌رود تا با موج آتش قاطی نشود */
+.baryon-igniting .baryon-flame {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .baryon-ignite-sweep,
+  .baryon-ember,
+  .baryon-flame,
+  .baryon [class*="rounded-2xl"],
+  .baryon aside,
+  .baryon table,
+  .baryon.baryon-igniting [class*="rounded-2xl"],
+  .baryon.baryon-igniting aside,
+  .baryon.baryon-igniting table {
+    animation: none;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* بریف: اعداد همیشه tabular تا ستون‌های مالی روی هم بنشینند */
+    font-variant-numeric: tabular-nums;
+    /* علت ریشه‌ای ۳ (KICKOFF-V2-DESIGN-PARITY §۳): طرح روی متریک طبیعی
+       Vazirmatn نشسته (line-height: normal ≈ ۱٫۷۶) ولی Preflight تیلویند
+       ۱٫۵ ارثی می‌گذارد و هر بلوک متن را جمع می‌کند. سراسری خنثی می‌شود. */
+    line-height: normal;
+  }
+  html {
+    @apply font-sans;
+  }
+  /* `README §4 States`: حلقهٔ تمرکز ۲ پیکسلی رنگ اصلی با فاصلهٔ ۲ پیکسل —
+     هیچ‌جا حلقهٔ پیش‌فرض مرورگر نماند */
+  :where(a, button, [role="button"], input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* روز تعطیل در هر شبکهٔ روز: هاشور ۱۳۵ درجه، نه ستون خالی (`README §1 #7`) */
+  .hatch-closed {
+    background-image: repeating-linear-gradient(
+      135deg,
+      var(--input) 0 1px,
+      transparent 1px 7px
+    );
+  }
+
+  /* تنها سایهٔ واقعی طرح، فقط برای مودال (`README §4 Elevation`) */
+  .shadow-modal {
+    box-shadow: 0 24px 60px rgb(27 28 34 / 22%);
+  }
+  .dark .shadow-modal,
+  .baryon .shadow-modal {
+    box-shadow: 0 24px 60px rgb(0 0 0 / 50%);
+  }
+}
+
+/* چاپ (v1.31 — دکمهٔ «چاپ» صندوق): پوسته حذف، سیاه روی سفید، جریان آزاد.
+   کنترل‌های داخل خود صفحه با `print:hidden` تیلویند پنهان می‌شوند؛ این بلوک
+   فقط چیزهایی را می‌گیرد که در فایل‌های پوسته‌اند (سایدبار، تب‌بار، ریل). */
+@media print {
+  /* سایدبار و ریل صندوق، تب‌بار پایین، و هر چیزی که خودش را `no-print` کرده
+     (دکمه‌های اقدام). ⚠️ `header` **یکسره پنهان نمی‌شود**: `PageHeader` هم
+     `header` است و عنوان و تاریخ روز را می‌برد — برگهٔ صندوقِ بی‌تاریخ به درد
+     بایگانی نمی‌خورد. نوار موبایلِ پوسته کلاس `no-print` خودش را دارد. */
+  aside,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  /* تم تیره/باریون هم سیاه روی سفید چاپ شود — متغیرها با اولویت بر `.dark` */
+  :root,
+  .dark,
+  .baryon {
+    --background: #fff;
+    --foreground: #000;
+    --card: #fff;
+    --muted: #fff;
+    --muted-foreground: #444;
+    --secondary-foreground: #000;
+    --border: #bbb;
+  }
+  /* قاب `h-dvh` و ستون‌های اسکرول‌شونده صفحه را به یک برگه قفل می‌کنند؛
+     برای چاپ همه‌چیز باید در جریان سند باز شود تا صفحهٔ دوم به بعد بیاید */
+  * {
+    overflow: visible !important;
+  }
+  .h-dvh {
+    height: auto !important;
+  }
+}

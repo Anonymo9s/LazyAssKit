@@ -1,0 +1,1 @@
+ALTER TABLE "service_catalog" DROP COLUMN "recall_interval_days";

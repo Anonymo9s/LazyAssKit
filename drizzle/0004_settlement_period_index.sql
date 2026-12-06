@@ -1,0 +1,1 @@
+CREATE INDEX "service_records_tenant_performed" ON "service_records" USING btree ("tenant_id","performed_at");

@@ -1,0 +1,1 @@
+ALTER TABLE "telegram_pairings" ADD COLUMN "report_chat_id" text;

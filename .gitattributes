@@ -1,0 +1,2 @@
+# Keep migration hashes identical in Linux GitHub builds and Windows CLI deploys.
+drizzle/*.sql text eol=lf

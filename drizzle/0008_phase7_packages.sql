@@ -1,0 +1,3 @@
+ALTER TABLE "service_records" ADD COLUMN "patient_package_id" uuid;--> statement-breakpoint
+ALTER TABLE "service_records" ADD CONSTRAINT "service_records_patient_package_id_patient_packages_id_fk" FOREIGN KEY ("patient_package_id") REFERENCES "public"."patient_packages"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+CREATE INDEX "patient_packages_tenant_patient" ON "patient_packages" USING btree ("tenant_id","patient_id");

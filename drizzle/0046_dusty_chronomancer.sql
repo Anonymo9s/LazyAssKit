@@ -1,0 +1,1 @@
+ALTER TABLE "contracts" ADD CONSTRAINT "contracts_rent_amount_matches_rule" CHECK (("contracts"."rule_type" = 'rent_plus_referral_pct') = ("contracts"."rent_amount" IS NOT NULL));

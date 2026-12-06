@@ -1,0 +1,1 @@
+ALTER TABLE "payments" ADD CONSTRAINT "payments_due_date_matches_method" CHECK (("payments"."method" in ('cheque', 'credit')) = ("payments"."due_date" IS NOT NULL));

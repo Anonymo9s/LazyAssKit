@@ -1,0 +1,671 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1786138829357,
+      "tag": "0000_role_app",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1786138875470,
+      "tag": "0001_lean_serpent_society",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1786141510234,
+      "tag": "0002_grants_rls_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1786189982957,
+      "tag": "0003_phase3_location_recall_unique",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1786193864606,
+      "tag": "0004_settlement_period_index",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1786213523417,
+      "tag": "0005_phase4_appointment_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1786217443216,
+      "tag": "0006_phase5_external_api",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1786219040596,
+      "tag": "0007_phase5_bigint_counters",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1786221398314,
+      "tag": "0008_phase7_packages",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1786277034076,
+      "tag": "0009_package_price_snapshot",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1786279846344,
+      "tag": "0010_provider_ownership",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1786281170291,
+      "tag": "0011_baryon_token_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1786281710164,
+      "tag": "0012_user_is_owner",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1786282374339,
+      "tag": "0013_user_active",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1786289084744,
+      "tag": "0014_drop_rooms",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1786292093340,
+      "tag": "0015_line_owns_clients",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1786293600000,
+      "tag": "0016_two_letter_codes",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1786295439887,
+      "tag": "0017_appointment_prepaid_reminders",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1786299255417,
+      "tag": "0018_shift_assignments",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1786331599032,
+      "tag": "0019_v2_live_visit_cash_inventory",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1786366187688,
+      "tag": "0020_ledger_integrity_and_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1786393857873,
+      "tag": "0021_sparkling_genesis",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1786395130828,
+      "tag": "0022_wild_zombie",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1786398859639,
+      "tag": "0023_skinny_juggernaut",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1786710105466,
+      "tag": "0024_outgoing_supreme_intelligence",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1786714921091,
+      "tag": "0025_cloudy_wallop",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1786714958057,
+      "tag": "0026_smart_ender_wiggin",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1786749187401,
+      "tag": "0027_complex_bastion",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1786749558043,
+      "tag": "0028_premium_talkback",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1786880058022,
+      "tag": "0029_lonely_preak",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1786882832593,
+      "tag": "0030_handy_ravenous",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1786882878580,
+      "tag": "0031_force_rls_package_payments",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1786884572076,
+      "tag": "0032_luxuriant_chamber",
+      "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1786884625070,
+      "tag": "0033_sms_outbox_unique_reminder_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1786891672222,
+      "tag": "0034_futuristic_vengeance",
+      "breakpoints": true
+    },
+    {
+      "idx": 35,
+      "version": "7",
+      "when": 1786895865283,
+      "tag": "0035_stock_movements",
+      "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1786912881625,
+      "tag": "0036_quick_stingray",
+      "breakpoints": true
+    },
+    {
+      "idx": 37,
+      "version": "7",
+      "when": 1786919884387,
+      "tag": "0037_lethal_bruce_banner",
+      "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1786921722353,
+      "tag": "0038_clear_maddog",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1786930254490,
+      "tag": "0039_graceful_master_mold",
+      "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1786931694978,
+      "tag": "0040_mushy_roxanne_simpson",
+      "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1786932710348,
+      "tag": "0041_amused_oracle",
+      "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1786939019861,
+      "tag": "0042_wonderful_thunderbird",
+      "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1786992749294,
+      "tag": "0043_charming_slipstream",
+      "breakpoints": true
+    },
+    {
+      "idx": 44,
+      "version": "7",
+      "when": 1786992775491,
+      "tag": "0044_true_mindworm",
+      "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1786996177104,
+      "tag": "0045_gifted_spot",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1786996193777,
+      "tag": "0046_dusty_chronomancer",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1787219332959,
+      "tag": "0047_closed_kid_colt",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1787364567333,
+      "tag": "0048_curvy_the_hand",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1787618251534,
+      "tag": "0049_campaign_enums",
+      "breakpoints": true
+    },
+    {
+      "idx": 50,
+      "version": "7",
+      "when": 1787704651534,
+      "tag": "0050_drop_contact_address",
+      "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1787708251534,
+      "tag": "0051_restore_contact_region",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1789171191183,
+      "tag": "0052_neat_daredevil",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1789173308625,
+      "tag": "0053_vengeful_longshot",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1789717974259,
+      "tag": "0054_red_famine",
+      "breakpoints": true
+    },
+    {
+      "idx": 55,
+      "version": "7",
+      "when": 1789794083985,
+      "tag": "0055_payment_request_keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1790374296570,
+      "tag": "0056_consumable_items_archived_at",
+      "breakpoints": true
+    },
+    {
+      "idx": 57,
+      "version": "7",
+      "when": 1790406368953,
+      "tag": "0057_patient_package_request_keys",
+      "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1790406870407,
+      "tag": "0058_package_cancel_refund",
+      "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1790742160425,
+      "tag": "0059_recalls_enabled_reminder_call",
+      "breakpoints": true
+    },
+    {
+      "idx": 60,
+      "version": "7",
+      "when": 1790747675704,
+      "tag": "0060_user_hidden_tabs",
+      "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1790750275884,
+      "tag": "0061_users_hidden_tabs_grant",
+      "breakpoints": true
+    },
+    {
+      "idx": 62,
+      "version": "7",
+      "when": 1790883641354,
+      "tag": "0062_appointment_extra_services",
+      "breakpoints": true
+    },
+    {
+      "idx": 63,
+      "version": "7",
+      "when": 1790953748724,
+      "tag": "0063_telegram_relay",
+      "breakpoints": true
+    },
+    {
+      "idx": 64,
+      "version": "7",
+      "when": 1791222999619,
+      "tag": "0064_cash_day_closes",
+      "breakpoints": true
+    },
+    {
+      "idx": 65,
+      "version": "7",
+      "when": 1791231906097,
+      "tag": "0065_telegram_report_group",
+      "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1791584825810,
+      "tag": "0066_appointment_note",
+      "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1791700093940,
+      "tag": "0067_package_provider_payment_edit",
+      "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1794800000000,
+      "tag": "0068_visit_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1795200000000,
+      "tag": "0069_lot_expiry_waitlist_visit_photos",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1795600000000,
+      "tag": "0070_package_clinic_share",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1796000000000,
+      "tag": "0071_sms_analysis_jobs",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1796400000000,
+      "tag": "0072_patient_file_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1796800000000,
+      "tag": "0073_appointment_own_line_client",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1797200000000,
+      "tag": "0074_service_categories",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1797800000000,
+      "tag": "0075_contract_discount_redesign",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1797800001000,
+      "tag": "0076_contract_rule_discount_backfill",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1797800002000,
+      "tag": "0077_patient_package_dual_discount",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1797900000000,
+      "tag": "0078_appointment_expired",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1798000000000,
+      "tag": "0079_contract_line_scope",
+      "breakpoints": true
+    },
+    {
+      "idx": 80,
+      "version": "7",
+      "when": 1798100000000,
+      "tag": "0080_service_categories_line",
+      "breakpoints": true
+    },
+    {
+      "idx": 81,
+      "version": "7",
+      "when": 1798200000000,
+      "tag": "0081_service_record_over_price",
+      "breakpoints": true
+    },
+    {
+      "idx": 82,
+      "version": "7",
+      "when": 1799000000000,
+      "tag": "0082_sms_campaign_dispatch_runs",
+      "breakpoints": true
+    },
+    {
+      "idx": 83,
+      "version": "7",
+      "when": 1799100000000,
+      "tag": "0083_marketing_segments",
+      "breakpoints": true
+    },
+    {
+      "idx": 84,
+      "version": "7",
+      "when": 1799200000000,
+      "tag": "0084_patients_campaign_audience_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 85,
+      "version": "7",
+      "when": 1799300000000,
+      "tag": "0085_sms_marketing_suppressions",
+      "breakpoints": true
+    },
+    {
+      "idx": 86,
+      "version": "7",
+      "when": 1799400000000,
+      "tag": "0086_cash_day_soft_reopen",
+      "breakpoints": true
+    },
+    {
+      "idx": 87,
+      "version": "7",
+      "when": 1799500000000,
+      "tag": "0087_cash_ledger_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 88,
+      "version": "7",
+      "when": 1799600000000,
+      "tag": "0088_cash_day_close_reconcile",
+      "breakpoints": true
+    },
+    {
+      "idx": 89,
+      "version": "7",
+      "when": 1799700000000,
+      "tag": "0089_cash_ledger_late_entry",
+      "breakpoints": true
+    },
+    {
+      "idx": 90,
+      "version": "7",
+      "when": 1799800000000,
+      "tag": "0090_patient_wallet_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 91,
+      "version": "7",
+      "when": 1799900000000,
+      "tag": "0091_sms_kind_cancel_reschedule",
+      "breakpoints": true
+    },
+    {
+      "idx": 92,
+      "version": "7",
+      "when": 1799910000000,
+      "tag": "0092_sms_outbox_cancel_reschedule_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 93,
+      "version": "7",
+      "when": 1799920000000,
+      "tag": "0093_sms_kind_booking_confirmation",
+      "breakpoints": true
+    },
+    {
+      "idx": 94,
+      "version": "7",
+      "when": 1799930000000,
+      "tag": "0094_sms_outbox_booking_confirmation_index",
+      "breakpoints": true
+    }
+  ]
+}
